@@ -1,0 +1,86 @@
+[clinic_branch]
+
+create_branch = """
+INSERT INTO clinic_branches (
+    id,
+    clinic_id,
+    branch_code,
+    branch_name,
+    email,
+    mobile,
+    address_line1,
+    address_line2,
+    city,
+    state,
+    country,
+    pincode,
+    is_main_branch,
+    is_deleted,
+    status
+)
+VALUES (
+    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
+    $11,$12,$13,$14,$15
+);
+"""
+
+get_by_id = """
+SELECT
+    *
+FROM clinic_branches
+WHERE id = $1
+AND is_deleted = FALSE;
+"""
+
+get_by_code = """
+SELECT
+    *
+FROM clinic_branches
+WHERE branch_code = $1
+AND is_deleted = FALSE;
+"""
+
+get_by_clinic = """
+SELECT
+    *
+FROM clinic_branches
+WHERE clinic_id = $1
+AND is_deleted = FALSE
+ORDER BY created_at DESC;
+"""
+
+get_all = """
+SELECT
+    *
+FROM clinic_branches
+WHERE is_deleted = FALSE
+ORDER BY created_at DESC;
+"""
+
+update_branch = """
+UPDATE clinic_branches
+SET
+    clinic_id = $1,
+    branch_code = $2,
+    branch_name = $3,
+    email = $4,
+    mobile = $5,
+    address_line1 = $6,
+    address_line2 = $7,
+    city = $8,
+    state = $9,
+    country = $10,
+    pincode = $11,
+    is_main_branch = $12,
+    status = $13,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $14;
+"""
+
+soft_delete_branch = """
+UPDATE clinic_branches
+SET
+    is_deleted = TRUE,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $1;
+"""

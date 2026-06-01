@@ -1,0 +1,94 @@
+[patient]
+
+create_patient = """
+INSERT INTO patients (
+    id,
+    clinic_id,
+    branch_id,
+    patient_no,
+    first_name,
+    last_name,
+    gender,
+    dob,
+    mobile,
+    email,
+    address_line1,
+    address_line2,
+    city,
+    state,
+    country,
+    pincode,
+    allergies,
+    chronic_disease,
+    insurance_provider,
+    insurance_number,
+    height_cm,
+    weight_kg,
+    bmi,
+    is_deleted,
+    status
+)
+VALUES (
+    $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,
+    $11,$12,$13,$14,$15,$16,$17,$18,$19,$20,
+    $21,$22,$23,$24,$25
+);
+"""
+
+get_by_id = """
+SELECT * FROM patients
+WHERE id = $1 AND is_deleted = FALSE;
+"""
+
+get_all = """
+SELECT * FROM patients
+WHERE is_deleted = FALSE
+ORDER BY created_at DESC;
+"""
+
+get_by_clinic = """
+SELECT * FROM patients
+WHERE clinic_id = $1 AND is_deleted = FALSE;
+"""
+
+get_by_mobile = """
+SELECT * FROM patients
+WHERE mobile = $1 AND is_deleted = FALSE;
+"""
+
+update_patient = """
+UPDATE patients
+SET
+    clinic_id = $1,
+    branch_id = $2,
+    patient_no = $3,
+    first_name = $4,
+    last_name = $5,
+    gender = $6,
+    dob = $7,
+    mobile = $8,
+    email = $9,
+    address_line1 = $10,
+    address_line2 = $11,
+    city = $12,
+    state = $13,
+    country = $14,
+    pincode = $15,
+    allergies = $16,
+    chronic_disease = $17,
+    insurance_provider = $18,
+    insurance_number = $19,
+    height_cm = $20,
+    weight_kg = $21,
+    bmi = $22,
+    status = $23,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $24;
+"""
+
+soft_delete = """
+UPDATE patients
+SET is_deleted = TRUE,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $1;
+"""

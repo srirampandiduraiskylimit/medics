@@ -1,0 +1,75 @@
+[department]
+
+create_department = """
+INSERT INTO departments (
+    id,
+    clinic_id,
+    department_code,
+    department_name,
+    description,
+    is_deleted,
+    status
+)
+VALUES (
+    $1,
+    $2,
+    $3,
+    $4,
+    $5,
+    $6,
+    $7
+);
+"""
+
+get_by_id = """
+SELECT
+    *
+FROM departments
+WHERE id = $1
+AND is_deleted = FALSE;
+"""
+
+get_by_code = """
+SELECT
+    *
+FROM departments
+WHERE department_code = $1
+AND is_deleted = FALSE;
+"""
+
+get_all = """
+SELECT
+    *
+FROM departments
+WHERE is_deleted = FALSE
+ORDER BY created_at DESC;
+"""
+
+get_by_clinic = """
+SELECT
+    *
+FROM departments
+WHERE clinic_id = $1
+AND is_deleted = FALSE
+ORDER BY created_at DESC;
+"""
+
+update_department = """
+UPDATE departments
+SET
+    clinic_id = $1,
+    department_code = $2,
+    department_name = $3,
+    description = $4,
+    status = $5,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $6;
+"""
+
+soft_delete_department = """
+UPDATE departments
+SET
+    is_deleted = TRUE,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $1;
+"""

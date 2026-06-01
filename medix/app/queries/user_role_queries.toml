@@ -1,0 +1,83 @@
+[user_role]
+
+create_user_role = """
+INSERT INTO user_roles (
+    id,
+    user_id,
+    role_id,
+    assigned_by
+)
+VALUES (
+    $1,
+    $2,
+    $3,
+    $4
+);
+"""
+
+get_by_user = """
+SELECT
+    ur.id,
+    ur.user_id,
+    ur.role_id,
+    r.name AS role_name,
+    r.description,
+    ur.assigned_by,
+    ur.assigned_at,
+    ur.created_at,
+    ur.updated_at
+FROM user_roles ur
+INNER JOIN roles r
+ON r.id = ur.role_id
+WHERE ur.user_id = $1
+ORDER BY ur.created_at DESC;
+"""
+
+get_by_role = """
+SELECT
+    ur.id,
+    ur.user_id,
+    u.full_name,
+    u.email,
+    ur.role_id,
+    ur.assigned_by,
+    ur.assigned_at
+FROM user_roles ur
+INNER JOIN users u
+ON u.id = ur.user_id
+WHERE ur.role_id = $1
+ORDER BY ur.created_at DESC;
+"""
+
+get_user_role = """
+SELECT
+    id,
+    user_id,
+    role_id,
+    assigned_by,
+    assigned_at
+FROM user_roles
+WHERE user_id = $1
+AND role_id = $2;
+"""
+
+delete_user_role = """
+DELETE FROM user_roles
+WHERE user_id = $1
+AND role_id = $2;
+"""
+
+get_all = """
+SELECT
+    ur.id,
+    u.full_name,
+    u.email,
+    r.name AS role_name,
+    ur.assigned_at
+FROM user_roles ur
+INNER JOIN users u
+ON u.id = ur.user_id
+INNER JOIN roles r
+ON r.id = ur.role_id
+ORDER BY ur.created_at DESC;
+"""

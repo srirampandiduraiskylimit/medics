@@ -1,0 +1,56 @@
+[nurse]
+
+create_nurse = """
+INSERT INTO nurses (
+    id,
+    staff_id,
+    department_id,
+    qualification,
+    shift_type,
+    is_deleted,
+    status
+)
+VALUES (
+    $1,$2,$3,$4,$5,$6,$7
+);
+"""
+
+get_by_id = """
+SELECT * FROM nurses
+WHERE id = $1 AND is_deleted = FALSE;
+"""
+
+get_by_staff = """
+SELECT * FROM nurses
+WHERE staff_id = $1 AND is_deleted = FALSE;
+"""
+
+get_all = """
+SELECT * FROM nurses
+WHERE is_deleted = FALSE
+ORDER BY created_at DESC;
+"""
+
+get_by_department = """
+SELECT * FROM nurses
+WHERE department_id = $1 AND is_deleted = FALSE;
+"""
+
+update_nurse = """
+UPDATE nurses
+SET
+    staff_id = $1,
+    department_id = $2,
+    qualification = $3,
+    shift_type = $4,
+    status = $5,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $6;
+"""
+
+soft_delete = """
+UPDATE nurses
+SET is_deleted = TRUE,
+    updated_at = CURRENT_TIMESTAMP
+WHERE id = $1;
+"""
