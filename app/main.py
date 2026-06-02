@@ -15,12 +15,12 @@ from app.routes import staff_router
 from app.routes import doctor_router
 from app.routes import nurse_router
 from app.routes import patient_router
-# from app.core.init_db import init_db  # uncomment if you want DB init
+from app.core.init_db import init_db  # uncomment if you want DB init
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_pool()       # runs once on startup
-    # await init_db()       # uncomment if you want DB init
+    await init_db()       # uncomment if you want DB init
     yield
     await close_pool()      # runs once on shutdown
 
