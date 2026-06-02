@@ -17,6 +17,7 @@ async def create_user(
     email: str = Form(...),
     password: str = Form(...),
     contact: str = Form(None),
+    auto_verify: bool = True,  
 ):
 
     existing = await user_service.get_user_by_email(email)
@@ -32,6 +33,7 @@ async def create_user(
         email=email,
         password=password,
         contact=contact,
+        is_verified=auto_verify,
     )
 
     return await user_service.create_user(user)
