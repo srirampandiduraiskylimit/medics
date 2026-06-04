@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, Form
-
+from datetime import datetime
 from app.domain.patient_domain import Patient
 from app.services import patient_service
 
@@ -37,6 +37,14 @@ async def create_patient(
     bmi: float = Form(None),
 ):
 
+    # Convert string date to date object
+    dob_date = None
+    if dob:
+        try:
+            dob_date = datetime.strptime(dob, "%Y-%m-%d").date()
+        except ValueError:
+            raise HTTPException(400, "Invalid date format for dob. Use YYYY-MM-DD")
+
     patient = Patient(
         clinic_id=clinic_id,
         branch_id=branch_id,
@@ -44,7 +52,7 @@ async def create_patient(
         first_name=first_name,
         last_name=last_name,
         gender=gender,
-        dob=dob,
+        dob=dob_date,  # Pass date object instead of string
         mobile=mobile,
         email=email,
         address_line1=address_line1,
@@ -119,6 +127,14 @@ async def update_patient(
     status: str = Form("ACTIVE"),
 ):
 
+    # Convert string date to date object
+    dob_date = None
+    if dob:
+        try:
+            dob_date = datetime.strptime(dob, "%Y-%m-%d").date()
+        except ValueError:
+            raise HTTPException(400, "Invalid date format for dob. Use YYYY-MM-DD")
+
     patient = Patient(
         clinic_id=clinic_id,
         branch_id=branch_id,
@@ -126,7 +142,7 @@ async def update_patient(
         first_name=first_name,
         last_name=last_name,
         gender=gender,
-        dob=dob,
+        dob=dob_date,  # Pass date object instead of string
         mobile=mobile,
         email=email,
         status=status,

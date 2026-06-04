@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException, Form
 
 from app.domain.staff_domain import Staff
 from app.services import staff_service
+from datetime import datetime
 
 router = APIRouter(
     prefix="/staff",
@@ -39,6 +40,29 @@ async def create_staff(
     if existing:
         raise HTTPException(400, "Staff code already exists")
 
+    # Convert gender to uppercase if provided
+    gender_upper = None
+    if gender:
+        gender_upper = gender.upper()
+        # Validate gender value
+        if gender_upper not in ['MALE', 'FEMALE', 'OTHER']:
+            raise HTTPException(400, "Gender must be MALE, FEMALE, or OTHER")
+
+    # Convert string dates to date objects
+    dob_date = None
+    if dob:
+        try:
+            dob_date = datetime.strptime(dob, "%Y-%m-%d").date()
+        except ValueError:
+            raise HTTPException(400, "Invalid date format for dob. Use YYYY-MM-DD")
+    
+    joining_date_obj = None
+    if joining_date:
+        try:
+            joining_date_obj = datetime.strptime(joining_date, "%Y-%m-%d").date()
+        except ValueError:
+            raise HTTPException(400, "Invalid date format for joining_date. Use YYYY-MM-DD")
+
     staff = Staff(
         clinic_id=clinic_id,
         staff_code=staff_code,
@@ -47,8 +71,8 @@ async def create_staff(
         department_id=department_id,
         user_id=user_id,
         last_name=last_name,
-        gender=gender,
-        dob=dob,
+        gender=gender_upper,  # Use uppercase gender
+        dob=dob_date,
         mobile=mobile,
         email=email,
         address_line1=address_line1,
@@ -58,7 +82,7 @@ async def create_staff(
         country=country,
         pincode=pincode,
         designation=designation,
-        joining_date=joining_date,
+        joining_date=joining_date_obj,
     )
 
     return await staff_service.create_staff(staff)
